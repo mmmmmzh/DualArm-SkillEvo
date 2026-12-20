@@ -1,0 +1,13 @@
+﻿layout_id,requested_seed,version_order,status,duplicate_of,A_official,A_bottles1,A_bottles2,A_bottles3,B_official,B_bottles1,B_bottles2,B_bottles3,C_official,C_bottles1,C_bottles2,C_bottles3,C_trigger_count,C_retry_sample_count
+L01,8120,ABC,complete,,0,1,0,1,1,1,1,1,1,1,1,1,0,0
+L02,1620,ACB,complete,,0,1,0,0,0,1,0,0,0,1,0,0,0,0
+L03,3480,BAC,complete,,0,1,1,0,0,1,1,0,0,1,1,0,0,0
+L04,8540,BCA,complete,,0,1,1,0,1,1,1,1,0,1,1,0,1,0
+L05,5120,CAB,complete,,0,1,1,0,0,1,1,0,0,1,1,0,0,0
+L06,5520,CBA,complete,,1,1,1,1,1,1,1,1,1,1,1,1,0,0
+L07,3920,ABC,complete,,0,1,1,0,0,1,1,0,0,1,1,0,0,0
+L08,1340,ACB,complete,,0,1,1,0,1,1,1,1,0,1,1,0,0,0
+L09,5100,BAC,complete,,1,1,1,1,1,1,1,1,1,1,1,1,0,0
+L10,6640,BCA,complete,,1,1,1,1,1,1,1,1,1,1,1,1,0,0
+L11,5280,CAB,complete,,1,1,1,1,1,1,1,1,1,1,1,1,0,0
+L12,4160,CBA,complete,,0,1,1,0,0,1,0,1,1,1,1,1,0,0

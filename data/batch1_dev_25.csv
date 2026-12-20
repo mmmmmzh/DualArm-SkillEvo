@@ -1,0 +1,31 @@
+﻿role,layout,seed,origin,official,b1,b2,b3,motions,program_error,gained_vs_K,lost_vs_K,branch_events
+P,reach,3480,historic,0,1,1,0,45,0,,bottles3,
+P,obstruction,1620,historic,0,1,0,0,27,0,,bottles2 bottles3,
+P,release,4160,historic,0,1,0,1,76,0,,bottles2,
+P,withdrawal,5120,historic,0,1,1,0,48,0,,bottles3,
+P,guard,8120,historic,1,1,1,1,62,0,,,
+K,reach,3480,study,1,1,1,1,65,0,,,RSI_PROPOSE=2 RSI_REACH=1
+K,obstruction,1620,study,1,1,1,1,87,0,,,RSI_PROPOSE=2 RSI_REACH=1
+K,release,4160,study,1,1,1,1,76,0,,,
+K,withdrawal,5120,study,1,1,1,1,67,0,,,RSI_PROPOSE=1
+K,guard,8120,study,1,1,1,1,62,0,,,
+S2,reach,3480,study,0,1,1,0,81,0,,bottles3,RSI_AIM=3 RSI_CORRIDOR=1 RSI_PROPOSE=2 RSI_REACH=1 RSI_RELEASE=3
+S2,obstruction,1620,study,1,1,1,1,79,0,,,RSI_AIM=3 RSI_PROPOSE=2 RSI_REACH=1 RSI_RELEASE=3
+S2,release,4160,study,0,1,0,0,90,0,,bottles2 bottles3,RSI_AIM=3 RSI_PROPOSE=1 RSI_REACH=1 RSI_RELEASE=3
+S2,withdrawal,5120,study,1,1,1,1,73,0,,,RSI_AIM=2 RSI_CORRIDOR=1 RSI_PROPOSE=2 RSI_REACH=1 RSI_RELEASE=2
+S2,guard,8120,study,1,1,1,1,62,0,,,RSI_AIM=3 RSI_RELEASE=3
+R2,reach,3480,study,1,1,1,1,65,0,,,RSI_PROPOSE=2 RSI_REACH=1
+R2,obstruction,1620,study,0,1,1,0,87,0,,bottles3,RSI_PROPOSE=2 RSI_REACH=1
+R2,release,4160,study,1,1,1,1,76,0,,,
+R2,withdrawal,5120,study,1,1,1,1,67,0,,,RSI_PROPOSE=1
+R2,guard,8120,study,1,1,1,1,62,0,,,
+S3,reach,3480,study,1,1,1,1,77,0,,,RSI_AIM=3 RSI_CORRIDOR=1 RSI_PROPOSE=2 RSI_REACH=1 RSI_RELEASE=3
+S3,obstruction,1620,study,0,1,0,1,92,0,,bottles2,RSI_AIM=3 RSI_PROPOSE=4 RSI_REACH=3 RSI_RELEASE=3
+S3,release,4160,study,0,1,0,1,89,0,,bottles2,RSI_AIM=3 RSI_PROPOSE=1 RSI_REACH=1 RSI_RELEASE=3
+S3,withdrawal,5120,study,1,1,1,1,71,0,,,RSI_AIM=2 RSI_CORRIDOR=1 RSI_PROPOSE=2 RSI_REACH=1 RSI_RELEASE=2
+S3,guard,8120,study,1,1,1,1,62,0,,,RSI_AIM=3 RSI_RELEASE=3
+R3,reach,3480,study,1,1,1,1,65,0,,,RSI_PROPOSE=2 RSI_REACH=1
+R3,obstruction,1620,study,0,1,1,0,87,0,,bottles3,RSI_PROPOSE=2 RSI_REACH=1
+R3,release,4160,study,1,1,1,1,78,0,,,
+R3,withdrawal,5120,study,1,1,1,1,67,0,,,RSI_PROPOSE=1
+R3,guard,8120,study,1,1,1,1,62,0,,,

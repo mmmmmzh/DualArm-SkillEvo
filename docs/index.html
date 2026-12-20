@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DualArm-SkillEvo · Cross-Episode Skill Self-Evolution on RoboTwin</title>
+<style>
+  :root {
+    --bg: #f7f9f8;
+    --surface: #ffffff;
+    --ink: #142628;
+    --muted: #526568;
+    --teal: #0f766e;
+    --teal-soft: #e6f4f1;
+    --border: #d8e2df;
+    --accent: #d97706;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 22px 72px; }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 36px 36px 28px;
+    box-shadow: 0 8px 30px rgba(15, 42, 44, 0.05);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  h1 { margin: 14px 0 8px; font-size: 32px; line-height: 1.22; }
+  .sub { color: var(--muted); font-size: 16px; margin: 0 0 20px; max-width: 840px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .kpi {
+    background: #f9fbfa;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .kpi .val { font-size: 26px; font-weight: 800; color: var(--teal); line-height: 1.15; }
+  .kpi .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  section { margin-top: 34px; }
+  h2 { font-size: 22px; margin: 0 0 12px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+  .card img { width: 100%; border-radius: 10px; display: block; border: 1px solid #e6ecea; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #f4f7f6;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+  .tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  video { width: 100%; border-radius: 12px; background: #0f172a; display: block; }
+  .caption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  footer { margin-top: 42px; text-align: center; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">RoboTwin · Bimanual Manipulation · Skill Self-Evolution</span>
+    <h1>DualArm-SkillEvo</h1>
+    <p class="sub">
+      Cross-episode skill self-evolution with hierarchical failure attribution, verified branch-trigger feedback,
+      and regression-guarded motion-cost selection on RoboTwin multi-object placement.
+    </p>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/mmmmmzh/DualArm-SkillEvo">GitHub Repository</a>
+      <a class="btn" href="#demos">Interactive Video Demos</a>
+      <a class="btn" href="#results">Quantitative Figures</a>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="val">33.3% → 58.3%</div><div class="lbl">12 held-out layouts (4/12 → 7/12, 0 regression)</div></div>
+      <div class="kpi"><div class="val">84 Sims</div><div class="lbl">2 matched-budget 3-round batches (49 + 35)</div></div>
+      <div class="kpi"><div class="val">3-Stage</div><div class="lbl">Pre-close shift · 40 mm lift · 3D placement attribution</div></div>
+      <div class="kpi"><div class="val">15 / 15</div><div class="lbl">Blind failures localized to bimanual handoff (2 / 7 / 6)</div></div>
+    </div>
+  </div>
+
+  <section id="demos">
+    <h2>Interactive Synchronized Rollout Demos</h2>
+    <div class="card">
+      <div class="tabs" id="demoTabs"></div>
+      <video id="demoVideo" controls playsinline muted loop preload="metadata"></video>
+      <div class="caption" id="demoCaption"></div>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>Architecture &amp; Verified Quantitative Figures</h2>
+    <div class="card">
+      <img src="figures/fig1_framework_attribution.png" alt="DualArm-SkillEvo Architecture and Hierarchical Attribution" />
+    </div>
+    <div class="card">
+      <img src="figures/fig2_heldout12_heatmap.png" alt="Held-Out 12-Layout Paired Evaluation" />
+    </div>
+    <div class="card">
+      <img src="figures/fig3_84sim_comparison.png" alt="Matched-Budget 84-Simulation Comparison" />
+    </div>
+  </section>
+
+  <footer>DualArm-SkillEvo · Zhehao Mei (Southeast University) · MIT License</footer>
+</div>
+<script>
+  const demos = [
+    {
+      label: "Held-Out L04 (Best B Rescues 3/3)",
+      src: "demos/heldout_L04_rescue.mp4",
+      caption: "Layout L04 (seed 8540): Baseline A fails Bottle 3; Best Candidate B completes 3/3 bottles; C misses Bottle 3 by 2.0 mm."
+    },
+    {
+      label: "Held-Out L01 (B & C Rescue)",
+      src: "demos/heldout_L01_rescue.mp4",
+      caption: "Layout L01 (seed 8120): Baseline A misses Bottle 2; both B and C rescue the full 3/3 task."
+    },
+    {
+      label: "Held-Out L08 (Best B Rescues)",
+      src: "demos/heldout_L08_rescue.mp4",
+      caption: "Layout L08 (seed 1340): Baseline A fails Bottle 3; Best Candidate B places Bottle 3 at 253.4 mm (3/3 PASS)."
+    },
+    {
+      label: "Held-Out L12 (C Rescues Bottle 2)",
+      src: "demos/heldout_L12_comparison.mp4",
+      caption: "Layout L12 (seed 4160): Boundary height case where C places Bottle 2 at 203.3 mm vs. B at 199.5 mm."
+    },
+    {
+      label: "Batch 1 · Seed 1620 (Branch Trace)",
+      src: "demos/batch1_1620_branch_trace.mp4",
+      caption: "Seed 1620 (K vs R2 vs R3): Demonstrates why verified branch-trigger traces are required before reverting candidate logic."
+    },
+    {
+      label: "Batch 2 · Seed 4160 (3-Round Feedback)",
+      src: "demos/batch2_4160_feedback_3r.mp4",
+      caption: "Seed 4160 (F1 vs F2 vs F3): Pre-close shift interception (34.3 / 31.8 / 45.1 mm) isolating withdrawal as the bottleneck."
+    },
+    {
+      label: "Blind T09 (Handoff Lift Fork)",
+      src: "demos/blind_T09_handoff_fork.mp4",
+      caption: "Blind T09 (seed 3380, identical skill K): Left-arm lift reaches 97.8 mm (S, PASS) vs. 27.0 mm (R, FAIL)."
+    }
+  ];
+  const tabsEl = document.getElementById("demoTabs");
+  const vidEl = document.getElementById("demoVideo");
+  const capEl = document.getElementById("demoCaption");
+  function selectDemo(idx) {
+    document.querySelectorAll(".tab").forEach((el, i) => el.classList.toggle("active", i === idx));
+    vidEl.src = demos[idx].src;
+    capEl.textContent = demos[idx].caption;
+    vidEl.load();
+  }
+  demos.forEach((d, idx) => {
+    const b = document.createElement("button");
+    b.className = "tab";
+    b.textContent = d.label;
+    b.onclick = () => selectDemo(idx);
+    tabsEl.appendChild(b);
+  });
+  selectDemo(0);
+</script>
+</body>
+</html>
